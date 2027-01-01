@@ -1,0 +1,35 @@
+# Independent mathematical audit of Local Growth 3.0
+
+Internal AI review, 1 January 2027. Source read from the saved Space Page. Line references use the original local.tex, SHA-256 acb6f8d68aa2194f09f60bf6492d45963aaf9986366d99141a9bac701b0edee5. No publication or priority judgment. This is an argument check, not formal verification.
+
+**Recommendation.** Retain Theorems 1 and 3, with minor clarifications below. The proof supports two-sided order estimates uniform jointly in order and radius, not a leading constant uniform over varying radii. The exact interval endpoint convention is essential.
+
+## Lines 28–49. Uniformity and the object counted
+
+Fix the class, k,t and a point x of the closure in that same stratum. For d = 2^j − 1 the quantifiers are: there exist ε₀ in (0,1], L₀ ≥ 1 and positive C₁,C₂, depending only on these fixed data, such that for every integer n ≥ 2k and every real ε in (0,ε₀] satisfying L = log₂(B_n ε) ≥ L₀, the count lies between C₁ L^d and C₂ L^d. The quasi-polynomial statement instead fixes ε. Name the class H explicitly at line 31, since it is used in the subscript at line 45. At j=0 choose ε₀ to isolate x, not just to avoid X'. For example, at (1,1) a ball of radius 1/4 about 1 misses X' but also contains 5/6. The existential statement survives by reducing the radius. Allowing isolates matters for exact n and monotonicity.
+
+## Lines 51–72. Rank and the residual witness
+
+A missing point of S in its closure belongs to S'. This justifies using the closure before deriving, even at the terminal stratum. A maximum matching missing v would have to meet every neighbor of v, and a cover avoiding v contains every neighbor. Thus for degree above 2k both parameters fall by one. The ratio multiplier is B_(n−1,k−1)/B_(n,k) = 2/3. The positive remainder approaches zero at unbounded degree. In bounded degree there are finitely many ratios after removing isolates. The reverse inclusion follows by adjoining stars with arbitrarily many leaves. All constructions respect both graph classes. If x has exact rank j, dividing by c^j gives an isolated point of the lower closure, hence an actual finite witness H. This does not require x itself to be attained. The case k=t=0 uses the empty graph or one isolate. The no-increasing-sequence argument uses strict positivity of the remainder: after deletion the lower ratios approach the candidate limit strictly from below, giving an increasing subsequence.
+
+## Lines 74–87. Uniform upper bound
+
+Choose the closed ball once. For j<h take the distance to the next derivative and fix D as in line 76. The total error is a sum of scaled positive errors with multipliers at most one and successively smaller k. This controls any order of deletions. For j=h one may simply take D=2k. The number T of possible templates depends on these data alone. Within one template, the constant term may vary with n, which poses no difficulty. Distinct integer totals in the open window have differences smaller than 2^(L+1), hence are distinct modulo 2^b. Carries among variable terms cannot increase the number of possible residues. Since b+1 ≤ 5L for L≥1, T·5^d is a possible upper constant. The argument never requires the constant term to agree with x B_n.
+
+## Lines 89–95. Exact orders and collisions
+
+For L ≥ 16d, each proper type has at least L/(16d) allowed integer choices. Their sum is at most L/4. Since n≥L, the remaining full type has size at least 3L/4−j−|H|, eventually positive uniformly, including when j=1. Omitting all centers contributes I(H)·2^(n−|H|−j) = x B_n. All other contributions lie strictly between zero and the window width on the right when 2^(3L/4)>d I(H). This condition only changes L₀. For a tie of two distinct subset sums, one variable with nonzero coefficient is determined by the others. At most binom(d,2)·L^(d−1) tuples are lost. For sufficiently large L, at least half the grid remains. Dividing the excess by I(H) is exact even if I(H) is even. Different exponents leave distinct binary digits, so the fiber bound is d! after subset inversion. A valid lower constant is 1/(2·d!·(16d)^d). This argument needs no assumption that different labelings define different graphs.
+
+## Lines 97–113. Endpoint and definability checks
+
+Every b has a gap below it in X, either by closedness outside X or by the prohibition on increasing sequences inside X. In contrast an accumulation point at the left boundary contributes from its right. This proves the displayed closure equality, including intervals empty of attained points. The maximum rank exists for nonempty E because only finitely many ranks occur. If attained at a, use the strictly positive excess above a with a fixed radius below b−a. For J=0 the maximizing point must lie in the interior. No assumption on computability of arbitrary real endpoints is needed.
+
+Capping at 2k+2 preserves both parameter tests, including witnesses that ν>k or τ<t. For τ, the uncovered twin argument applies to every type actually shortened, not to small unchanged types. Duplicating outside vertices as incomparable twins preserves transitivity. In the count comparison, carry steps are uniformly bounded by the fixed template size after expanding coefficients, independently of n. Rational threshold tests use positive denominators and affine exponents. Lexicographic minimization eliminates collisions across templates, with finite fibers. Woods' counting implication yields eventual quasi-polynomiality; monotonicity under padding forces a common leading coefficient within each fixed interval.
+
+## Lines 115–158. Failure tests and exact formulas
+
+The adjacent-center orientation and the feasible triples are sound. In line 130 clarify that “two original ones” means two original indices equal to one. The rank-one tail at a later leading bit has maximum 7/8 of the target bit, excluded by strict inequality even for u=3. For the rank-two formula the diagonal p=q removes exactly floor((M−1)^2/4) choices for M>0. The invalid triples after shifting have s>B+p+q. The leading expression is an expansion as l grows.
+
+**Recommended repair to line 150.** At the nearest star gap the logarithmic scale is zero. This tests the open endpoint but is a weak example against replacing divergence by strict positivity. At (2,2) use x=4/9 and ε=√2/B_n. The smallest positive excess in integer units is 2 by lines 125–127. Thus L=1/2>0 and no order n≥4 gives any hits. Do not claim that divergence is necessary for every individual sequence. It is a sufficient uniform regime.
+
+**Independent test.** Python 3.10+ script stress.py enumerates pairs of incidence masks for two centers and m=2 through 9 outside vertices. It does not call the triple enumerator. All 324 rank-one and 76 rank-two windows, eight scale checks and eight one-sided boundary checks passed. For the opposite interval 1/2<y<1 the actual count is 2m−3, from pairs led by the first bit and triples with consecutive trailing indices. This contrasts with cubic growth for 0<y<1/2. See stress.txt. These small checks do not verify the general theorem.

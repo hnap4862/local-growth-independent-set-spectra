@@ -1,0 +1,13 @@
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 8 35 6 2 23
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 12 126 61 13 106
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 18 445 326 31 413
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 26 1379 1188 55 1331
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 42 5951 5616 103 5871
+n, total, rank 2 b=3, rank 1 i=2 u=3, boundary x=5/9 eps=1/9: 64 21329 20796 169 21205
+3066 local identities passed
+m, valid labelled cover encodings, distinct counts 2 14 4
+m, valid labelled cover encodings, distinct counts 3 92 8
+m, valid labelled cover encodings, distinct counts 4 442 14
+m, valid labelled cover encodings, distinct counts 5 1912 23
+m, valid labelled cover encodings, distinct counts 6 7926 35
+Strict endpoints and radii 3/2, 2, 5/2 in integer units passed.

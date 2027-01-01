@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{234D69}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} FINITE TOPOLOGY / GRAPH ENUMERATION}
+\fancyhead[R]{\small LOCAL GROWTH 3.0}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\raggedbottom
+\newcommand{\Spec}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\vc}{\tau}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Local growth laws for independent-set spectra}\\[5pt]
+{\large Fixed matching and vertex-cover numbers}\\[7pt]
+{\small 1 January 2027 $\cdot$ Unsigned AI-assisted draft $\cdot$ Independent human review pending}
+\end{center}
+\begin{abstract}
+We count distinct normalized independent-set totals realizable at exactly $n$ vertices near a point of the closed spectrum. At Cantor--Bendixson rank $j$, the local counting degree is $2^j-1$. This holds for finite graphs and separately for comparability graphs. We give an endpoint rule for arbitrary fixed open intervals and a uniform estimate for shrinking windows. A count modulo a power of two controls collisions without assuming that the bounded core of each graph realizes the center. In the two-center stratum we compute the window counts explicitly.
+\end{abstract}
+\sect{The question and the scale}
+Fix either all finite simple graphs or all finite comparability graphs, and integers $0\le k\le t\le2k$. Require matching number $\nu=k$ and minimum vertex-cover size $\tau=t$. Write $I(G)$ for the number of independent sets, including the empty set. For $n\ge2k$ define
+\[
+ B_n=3^k2^{n-2k},\quad S_n=\{I(G)/B_n: |V(G)|=n\},\qquad
+ S=\bigcup_{n\ge2k}S_n,\quad X=\overline S .
+\]
+All parameters and the graph class remain fixed in this union. Retaining a maximum matching gives the upper bound $I(G)\le B_n$ \cite[Lemma 3.1]{yt}. Choosing only unmatched vertices gives $I(G)\ge 2^{n-2k}$. Adding an isolate preserves the ratio, so $S_n\subseteq S_{n+1}$.
+
+Let $X^{(0)}=X$ and $X^{(i+1)}=(X^{(i)})'$, where the prime denotes accumulation points in the real line. Write $j(x)=j$ when $x\in X^{(j)}\setminus X^{(j+1)}$. For $x\in X$ count
+\[
+ N_x(n,\varepsilon)=|S_n\cap(x-\varepsilon,x+\varepsilon)| .
+\]
+\begin{thm}\label{local}
+For $j=j(x)$ there exists $0<\varepsilon_0\le1$ such that, uniformly for $0<\varepsilon\le\varepsilon_0$ and $L=\log_2(B_n\varepsilon)\to\infty$,
+\[
+ \boxed{N_x(n,\varepsilon)=\Theta_{k,t,x,\HH}\big(L^{2^j-1}\big).}
+\]
+At rank zero the eventual count is one. For fixed such radius the count is eventually quasi-polynomial in $n$ of degree $2^j-1$, with one positive rational leading coefficient common to all residues.
+\end{thm}
+The radius may depend on the point. No attainability of $x$ at any finite order is assumed. All counts are of distinct numbers, even when many graphs realize one number.
+\newpage
+\sect{Rank and the direction of approach}
+Use subscripts $k,t$ to specify a stratum. Set $c=2/3$ and $h=2k-t$. We give the required part of the joint-stratum argument from the companion draft in full.
+\begin{lem}\label{rank}
+For $0\le i\le h$,
+\[
+ X_{k,t}^{(i)}=c^i X_{k-i,t-i},\qquad X_{k,t}^{(h+1)}=\varnothing.
+\]
+There is no infinite strictly increasing sequence in $X_{k,t}$. All its points are rational. If $j(x)=j$ then $x/c^j$ is attained in the lower stratum.
+\end{lem}
+\begin{proof}
+Every graph here has a cover consisting of the $2k$ endpoints of a maximum matching. If degrees are at most $D$, there are at most $2k(1+D)$ nonisolates, giving finitely many ratios. When $\deg v>2k$, all maximum matchings cover $v$ and all minimum covers contain $v$. Otherwise the neighbors must all belong to a set of size at most $2k$. Thus deletion decreases both parameters by exactly one. Partitioning sets by membership of $v$ gives
+\[
+ R(G)=cR(G-v)+e,\qquad
+ 0<e=I(G-N[v])/B_n\le(4/3)^k2^{-1-\deg v}.
+\]
+Here $R=I/B$ uses the parameters of its own graph, and $N[v]$ is the closed neighborhood. The ratio of the two normalizing factors is $c$.
+
+At $h=0$ such deletion would violate $\tau\le2\nu$, so the spectrum is finite. At $h>0$, distinct convergent ratios force unbounded maximum degrees tending to infinity. Deleting maximum-degree vertices gives $S'_{k,t}\subseteq cX_{k-1,t-1}$. Conversely disjoint union with a star on $s$ leaves increases both parameters by one and multiplies $R$ by $c+1/(3\cdot2^{s-1})$. Taking limits and then closure gives equality. Both classes allow these unions and induced subgraphs. As $(\overline S)'=S'$, iteration proves the recursion. All strata exist, using $t-k$ triangles and $h$ edges.
+
+Induct on $h$. An increasing sequence of attained values tending to $y$ would, by deletion, yield lower-stratum ratios strictly below $y/c$ converging to it, hence an increasing subsequence. This is impossible at the preceding level. Any increasing sequence in the closure could be approximated by an increasing sequence from $S$ using disjoint ordered intervals. The recursion also proves rationality by induction since missing points are accumulation points. Finally $x/c^j$ is isolated in its lower closure and so must be attained.
+\end{proof}
+In particular each point has a gap immediately to its left. A positive-rank point is approached from the right. At $(1,1)$ the limit $2/3$ is missing from $S$, so closing the lower stratum really matters.
+\newpage
+\sect{Proof of the uniform estimate}
+\paragraph{Upper bound.}
+Choose a closed ball about $x$ disjoint from $X^{(j+1)}$. When $j<h$, its distance from that compact set is positive. Fix $D>2k$ large enough that $(j+1)(4/3)^k2^{-D}$ is smaller than this distance. Repeatedly delete any vertex of current degree above $D$. If $j+1$ such deletions occurred, the original ratio would be within that error of the scaled residual in $X^{(j+1)}$, a contradiction. For $j=h$ the parameter bound alone suffices.
+
+Let $U$ be the $p\le j$ deleted centers and $W$ the remaining nonisolates. The induced graph on $U\cup W$ has bounded order. Other vertices form an independent set, with multiplicities $z_T$ by exact neighborhood $T\subseteq U$. For any independent $A\subseteq U$ put
+\[
+ a_A=I(G[W\setminus N(A)]),\qquad e_A=\sum_{T\subseteq U\setminus A}z_T.
+\]
+Condition on the selected centers as in the partial-join identity \cite[Prop. 4.2]{kn}. Then
+\[
+ I(G)=a_\varnothing 2^{n-p-|W|}
+       +\sum_{\varnothing\ne A\subseteq U\ \mathrm{independent}} a_A 2^{e_A}.
+\]
+For each bounded template the first term is fixed at order $n$. For $L\ge1$ reduce the integer counts modulo $2^b$, $b=\lceil L\rceil+2$. The window has length $2^{L+1}<2^b$ in integer units. Distinct counts in it remain distinct modulo $2^b$. Each variable summand has at most $b+1$ residues since it vanishes modulo $2^b$ for $e_A\ge b$. The finitely many templates give the claimed upper estimate.
+\paragraph{Lower bound.}
+At rank zero use isolation and padding. Otherwise fix a graph $H$ realizing $x/c^j$ in the lower stratum. Adjoin a disjoint bipartite graph with $j$ independent centers and types as above. Set $d=2^j-1$. Choose independently for each of the $d$ proper subsets
+\[
+ L/(8d)\le z_T\le L/(4d),
+\]
+using integers, and give the full type all remaining vertices. Since $L\le n$, the full type is positive for large $L$. Each center has a private neighbor (the full type for $j=1$), so the gadget has matching and cover numbers $j$. It is a comparability graph.
+
+Omitting all centers contributes $xB_n$ exactly. The excess is $I(H)\sum_{A\ne\varnothing}2^{e_A}$, positive and bounded by $I(H)d2^{L/4}<2^L$ eventually. The $d$ exponents give all subset sums $\sum_{T\subseteq B}z_T$ indexed by proper $B$. Subtracting smaller subset terms recovers every $z_T$ integrally. Ties between exponents therefore cost only $O(L^{d-1})$ tuples on proper hyperplanes. For the remaining tuples, divide the excess by $I(H)$ and read its binary digits. At most $d!$ labelings give the same number. This proves the lower bound at every sufficiently large scale. \hfill$\square$
+\newpage
+\sect{Arbitrary intervals and quasi-polynomials}
+\begin{thm}\label{interval}
+For real $a<b$ define
+\[
+ E=(X\cap(a,b))\cup(\{a\}\cap X').
+\]
+If $E$ is empty the count in $(a,b)$ is zero. Otherwise let $J=\max_{y\in E}j(y)$. Then $|S_n\cap(a,b)|$ is eventually quasi-polynomial of degree $2^J-1$ with a common positive rational leading coefficient.
+\end{thm}
+\begin{proof}
+The closure of $S\cap(a,b)$ equals $E$. Density proves the interior assertion. The left gap at $b$ excludes it as a limit, and precisely positive-rank left endpoints contribute. This compact set misses $X^{(J+1)}$, so the uniform deletion argument of Section 3 applies throughout it. With at most $J$ centers the number of choices at order $n$ is $O(n^{2^J-1})$ since the multiplicities have fixed sum. At an interior maximum use Theorem \ref{local}'s lower construction. If the maximum occurs at $a$, that construction yields strictly larger ratios, as needed.
+
+For exact counting, use the bounded templates of Section 3 with $p\le h$ by deleting at threshold $2k$. All valid assignments are tested as follows. Retain at most $2k+2$ copies of each outside type. This preserves matching tests up to size $k+1$ by relabeling witnesses. A cover of size at most $t$ of the truncation leaves a representative uncovered in every truncated type. Thus it covers all their neighbors and extends unchanged. Restriction gives the converse, including smaller cover sizes. Comparability is hereditary, and duplicating any retained representative as incomparable twins with its same order relations preserves comparability. Hence the parameter and class tests reduce to a finite table of capped multiplicities.
+
+At a given order the count is a bounded sum of powers of two with affine integer exponents, expanding fixed coefficients into repeated terms. In each of finitely many branches carry equal exponents to their successor until distinct. Equality is then equality of exponent sets, and order is determined by the highest differing exponent. All tests use only integer addition and comparisons. Rational endpoints after clearing denominators involve the same comparisons with fixed multiples of $B_n$. Nonpositive endpoints are trivial. Irrational endpoints lie off the compact rational set $X$ and admit rational replacements in the same gaps. This last step asserts existence only.
+
+Choose the lexicographically first valid encoding of each count in the interval, indexing templates and padding tuples to a common length. Exclusion of any earlier equivalent encoding is a Presburger formula. The fibers at $n$ are finite, so Woods \cite[Thm. 1.10]{woods} yields eventual quasi-polynomiality. Two-sided growth fixes the degree on every residue. Since $S_n\subseteq S_{n+1}$, leading coefficients are cyclically nondecreasing, hence equal. This also proves the fixed-radius assertion of Theorem \ref{local}.
+\end{proof}
+\newpage
+\sect{Two centers: exact local counts}
+Set $k=t=2$, $m=n-2\ge2$, $b_i=2^{-i}$ and $y=R/c^2-1=I/2^m-1$. Write $p\le q$ for the outside neighborhood sizes of two covering vertices and $s$ for the size of their union. Precisely the triples
+\[
+ 1\le p\le q\le s\le m,\qquad 2\le s\le p+q
+\]
+occur: the centers need distinct representatives. Their private and common sizes are $s-q,s-p,p+q-s$. If adjacent they give $y=b_p+b_q$, otherwise $y=b_p+b_q+b_s$. Both are comparability constructions. In the adjacent case direct the first center toward the second, the first toward its private neighbors, the other private neighbors toward the second, and put shared neighbors between the centers.
+
+After carrying, the possibilities for $y$ are exactly
+\[
+ \begin{array}{ll}
+ b_i &0\le i\le m-1,\\
+ b_i+b_q &1\le i<q\le m,\quad\text{plus } b_0+b_2,\\
+ b_i+b_q+b_s &1\le i<q<s\le m,\quad s\le i+q .
+ \end{array}
+\]
+Indeed adjacent centers give all ordinary pairs and all single bits, using $p=q=i+1$ and $s=\max(2,p)$ for the latter. For triples, any carry leaves at most two bits. A pair involving index zero requires two original ones, forcing $s=2$. A single bit lies between $2b_m$ and $3/2$. Distinct triples require no carries.
+
+\paragraph{Rank one.}
+The points $x_i=c^2(1+b_i)$, $i\ge1$, have rank one by Lemma \ref{rank} and the star formula. For integers $u\ge3$ and $m\ge i+1$,
+\[
+ N_{x_i}(n,c^2 b_{i+u})=1+\sum_{d=0}^i\max(0,m-i-u-d).
+\]
+Indeed a later leading bit gives at most $7b_i/8$, excluded even at equality. An earlier one is too large. The remaining tails are $b_q$ or $b_q+b_{q+d}$ with $q>i+u$, $1\le d\le i$ for triples. The leading coefficient $i+1$ varies at the same rank.
+\paragraph{Rank two.}
+At $x_*=c^2$ take radius $c^2 b_B$, integer $B\ge0$, and $l=m-B$. The count vanishes for $l\le1$. For $l\ge1$ it is
+\[
+ l-1+\binom l2+\binom l3-H(2l-m),\qquad
+ H(M)=\begin{cases}0&M\le0,\\
+ (\binom M3-\lfloor(M-1)^2/4\rfloor)/2&M>0.
+ \end{cases}
+\]
+All bit indices must exceed $B$. After subtracting $B$ from each index, invalid triples have indices $p<q<s=B+p+q+w$ with $w\ge1$. Count positive $p,q,w$ with sum at most $2l-m$, subtract the diagonal $p=q$, then halve. Thus the leading expression is $l^3/6-(2l-m)_+^3/12+O(l^2)$, where $z_+=\max(z,0)$.
+\newpage
+\sect{Failure tests, checks and prior work}
+\paragraph{Boundary and scale.}
+At $(2,2)$ the open ball about $5/9$ of radius $1/9$ excludes $4/9$ but its count grows cubically. Section 5 gives this count at $B=1$ since the lower endpoint is missing. The small ball with $i=2,u=3$ grows linearly. At $(1,1)$ only stars with isolates occur: pairwise intersecting edges with a common cover vertex. The smallest positive gap above $2/3$ is $1/(3\cdot 2^{n-2})$ at order $n$. A window of that radius has no hits. Thus a divergent logarithmic scale cannot simply be removed.
+\paragraph{Checks.}
+The accompanying \texttt{local.py} compares direct neighborhood enumeration with the two formulas at $4\le n\le64$, all $0\le B\le m$, $1\le i\le\min(6,m-1)$ and $u=3,4,5$. It performs 3,066 integer comparisons. These are tests of the identities and their endpoints, separate from the proofs. At $n=64$ it obtains 169 numbers in the small ball above and 21,205 in the boundary ball.
+\paragraph{Finite topology.}
+For finite $T_0$ spaces, open upsets correspond to antichains by taking minimal elements. Thus $I$ counts opens in the comparability model, $t=n-\mathrm{width}$, and $k$ counts a maximum family of disjoint comparable pairs. This study counts attainable totals, not isomorphism classes.
+\paragraph{Prior work.}
+Kov\'acs and Nagy \cite[Thm. 1.3]{kn} bound the unrestricted number of totals at order $n$. Their Proposition 4.2 supplies the conditioning identity used here. Zha \cite[Lemma 2 and Thm. 4]{zha} treats local ordinal order and pointwise heights in a broader forbidden-pattern model. Matched edges use three equiprobable symbols and singles can use probabilities $(1/2,1/4,1/4)$, selecting the first. Extra edges forbid pairs. Heights in a larger spectrum need not persist after restriction: at $(1,2)$ only the triangle with isolates occurs, so $2/3$ is isolated there, yet is a star limit in the larger model. The fixed-order counts require both membership tests and collision control.
+
+The earlier classification reported by a Campo \cite[p. 2]{campo} covers posets with at least $2^{n-2}$ downsets. Every width $n-2$ poset qualifies by taking subsets of a maximum antichain. We have not ruled out earlier formulas for this special case. No priority claim is made. Neither the unrestricted matching spectrum nor additional graph classes are included in Theorem \ref{local}.
+\begingroup\small
+\begin{thebibliography}{5}\setlength{\itemsep}{1pt}
+\bibitem{yt} A. Yu and F. Tian. A kind of graphs with minimal Hosoya indices and maximal Merrifield--Simmons indices. MATCH 55 (2006), 103--118.
+\bibitem{kn} B. Kov\'acs and Z. L. Nagy. Cardinalities of the total number of independent sets. \href{https://arxiv.org/abs/2505.24794}{arXiv:2505.24794}.
+\bibitem{woods} K. Woods. Presburger arithmetic, rational generating functions, and quasi-polynomials. \href{https://arxiv.org/abs/1211.0020}{arXiv:1211.0020}.
+\bibitem{zha} C. Zha. Two independent-set spectra of hypergraphs: ordinal structure and sharp bounds. \href{https://hexagonmath.org/pdf/2612.02931v1}{Hexagon 2612.02931v1} (2026).
+\bibitem{campo} F. a Campo. \href{https://arxiv.org/abs/2105.00711}{arXiv:2105.00711}, p. 2, citing \href{https://doi.org/10.1007/s11083-018-9459-2}{Order 36 (2019), 119--157}.
+\end{thebibliography}\endgroup
+\end{document}
